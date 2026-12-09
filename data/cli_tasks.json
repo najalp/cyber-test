@@ -1,0 +1,204 @@
+[
+  {
+    "id": 1,
+    "name": "Cek Direktori Kerja",
+    "instruction": "Tampilkan path lokasi direktori kerja Anda saat ini menggunakan perintah 'pwd'.",
+    "expected_command": "pwd",
+    "check_type": "command_log",
+    "check_value": "pwd",
+    "weight": 5,
+    "output_regex": "(?m)^/"
+  },
+  {
+    "id": 2,
+    "name": "Cek User Aktif",
+    "instruction": "Tampilkan nama pengguna (username) yang sedang login menggunakan perintah 'whoami'.",
+    "expected_command": "whoami",
+    "check_type": "command_log",
+    "check_value": "whoami",
+    "weight": 5,
+    "output_regex": "(?m)^[A-Za-z0-9._-]+$"
+  },
+  {
+    "id": 3,
+    "name": "Cek Hostname System",
+    "instruction": "Tampilkan nama host (hostname) dari sistem saat ini menggunakan perintah 'hostname'.",
+    "expected_command": "hostname",
+    "check_type": "command_log",
+    "check_value": "hostname",
+    "weight": 5,
+    "output_regex": "(?m)^[A-Za-z0-9][A-Za-z0-9._-]*\\s*$"
+  },
+  {
+    "id": 4,
+    "name": "Informasi Kernel & Sistem",
+    "instruction": "Tampilkan seluruh informasi sistem dan versi kernel Linux menggunakan 'uname -a'.",
+    "expected_command": "uname -a",
+    "check_type": "command_log",
+    "check_value": "uname -a",
+    "weight": 5,
+    "output_contains": [
+      "Linux"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Tampilkan Tanggal & Waktu",
+    "instruction": "Tampilkan tanggal dan waktu sistem saat ini menggunakan perintah 'date'.",
+    "expected_command": "date",
+    "check_type": "command_log",
+    "check_value": "date",
+    "weight": 5,
+    "output_regex": "\\b(?:19|20)\\d{2}\\b"
+  },
+  {
+    "id": 6,
+    "name": "Tampilkan Kalender",
+    "instruction": "Tampilkan kalender bulan ini menggunakan perintah 'cal'.",
+    "expected_command": "cal",
+    "check_type": "command_log",
+    "check_value": "cal",
+    "weight": 5,
+    "output_regex": "(?i)\\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\\b"
+  },
+  {
+    "id": 7,
+    "name": "Daftar File & Direktori",
+    "instruction": "Tampilkan daftar file dan direktori pada lokasi kerja saat ini menggunakan 'ls'.",
+    "expected_command": "ls",
+    "check_type": "command_log",
+    "check_value": "ls",
+    "weight": 5,
+    "allow_empty": true
+  },
+  {
+    "id": 8,
+    "name": "Daftar File Lengkap Termasuk Hidden",
+    "instruction": "Tampilkan daftar seluruh file dan direktori beserta atribut detail dan file tersembunyi (hidden files) menggunakan 'ls -la'.",
+    "expected_command": "ls -la",
+    "check_type": "command_log",
+    "check_value": "ls -la",
+    "weight": 5,
+    "output_contains": [
+      "total"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Pindah ke Home Directory",
+    "instruction": "Pindahlah ke direktori Home pengguna menggunakan perintah 'cd ~'.",
+    "expected_command": "cd ~",
+    "check_type": "pwd_check",
+    "check_value": "/home/participant",
+    "weight": 5
+  },
+  {
+    "id": 10,
+    "name": "Pindah ke Root Directory",
+    "instruction": "Pindahlah ke direktori utama (Root) menggunakan perintah 'cd /'.",
+    "expected_command": "cd /",
+    "check_type": "pwd_check",
+    "check_value": "/",
+    "weight": 5
+  },
+  {
+    "id": 11,
+    "name": "Membuat Direktori Baru",
+    "instruction": "Dari Home directory (jalankan 'cd ~' terlebih dahulu bila perlu), buat direktori baru bernama 'latihan-cyber' menggunakan perintah 'mkdir latihan-cyber'.",
+    "expected_command": "mkdir latihan-cyber",
+    "check_type": "dir_exists",
+    "check_value": "/home/participant/latihan-cyber",
+    "weight": 5
+  },
+  {
+    "id": 12,
+    "name": "Masuk ke Direktori latihan-cyber",
+    "instruction": "Masuklah ke dalam direktori 'latihan-cyber' yang telah dibuat menggunakan 'cd latihan-cyber' atau 'cd ~/latihan-cyber'.",
+    "expected_command": "cd latihan-cyber",
+    "check_type": "pwd_check",
+    "check_value": "/home/participant/latihan-cyber",
+    "weight": 5
+  },
+  {
+    "id": 13,
+    "name": "Membuat File Kosong",
+    "instruction": "Masuk ke direktori ~/latihan-cyber, lalu buat file kosong bernama 'catatan.txt' menggunakan perintah 'touch catatan.txt'.",
+    "expected_command": "touch catatan.txt",
+    "check_type": "file_exists",
+    "check_value": "/home/participant/latihan-cyber/catatan.txt",
+    "weight": 5
+  },
+  {
+    "id": 14,
+    "name": "Menulis Teks ke Dalam File",
+    "instruction": "Dari dalam direktori ~/latihan-cyber, isi file 'catatan.txt' dengan teks 'Belajar Linux' menggunakan perintah \"echo 'Belajar Linux' > catatan.txt\".",
+    "expected_command": "echo 'Belajar Linux' > catatan.txt",
+    "check_type": "file_content",
+    "check_value": "/home/participant/latihan-cyber/catatan.txt:Belajar Linux",
+    "weight": 5
+  },
+  {
+    "id": 15,
+    "name": "Membaca Isi File",
+    "instruction": "Tampilkan isi dari file 'catatan.txt' ke terminal menggunakan perintah 'cat catatan.txt'.",
+    "expected_command": "cat catatan.txt",
+    "check_type": "command_log",
+    "check_value": "cat catatan.txt",
+    "weight": 5,
+    "output_contains": [
+      "Belajar Linux"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Menyalin File",
+    "instruction": "Dari dalam direktori ~/latihan-cyber, salin file 'catatan.txt' menjadi 'salinan.txt' menggunakan perintah 'cp catatan.txt salinan.txt'.",
+    "expected_command": "cp catatan.txt salinan.txt",
+    "check_type": "file_exists",
+    "check_value": "/home/participant/latihan-cyber/salinan.txt",
+    "weight": 5
+  },
+  {
+    "id": 17,
+    "name": "Mengubah Nama / Memindahkan File",
+    "instruction": "Dari dalam direktori ~/latihan-cyber, ubah nama file 'salinan.txt' menjadi 'hasil-salinan.txt' menggunakan perintah 'mv salinan.txt hasil-salinan.txt'.",
+    "expected_command": "mv salinan.txt hasil-salinan.txt",
+    "check_type": "file_exists",
+    "check_value": "/home/participant/latihan-cyber/hasil-salinan.txt",
+    "weight": 5
+  },
+  {
+    "id": 18,
+    "name": "Membaca 5 Baris Pertama File OS Release",
+    "instruction": "Tampilkan 5 baris pertama dari file sistem '/etc/os-release' menggunakan perintah 'head -n 5 /etc/os-release'.",
+    "expected_command": "head -n 5 /etc/os-release",
+    "check_type": "command_log",
+    "check_value": "head -n 5 /etc/os-release",
+    "weight": 5,
+    "output_contains": [
+      "NAME="
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Cek Alamat IP",
+    "instruction": "Tampilkan informasi alamat IP interface jaringan pada sistem menggunakan perintah 'ip addr'.",
+    "expected_command": "ip addr",
+    "check_type": "command_log",
+    "check_value": "ip addr",
+    "weight": 5,
+    "output_contains": [
+      "inet"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Uji Koneksi Localhost Ping",
+    "instruction": "Lakukan tes konektivitas jaringan ke localhost 127.0.0.1 sebanyak 4 kali paket menggunakan 'ping -c 4 127.0.0.1'.",
+    "expected_command": "ping -c 4 127.0.0.1",
+    "check_type": "command_log",
+    "check_value": "ping -c 4 127.0.0.1",
+    "weight": 5,
+    "output_regex": "(?i)(bytes from|ttl=|\\d+ packets transmitted)"
+  }
+]

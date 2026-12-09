@@ -1,0 +1,31 @@
+# Dockerfile.terminal — sandbox untuk 20 tugas praktik Linux.
+# Build: docker build -t cyber-terminal:latest -f Dockerfile.terminal .
+FROM alpine:3.20
+
+# Utilitas dasar yang dibutuhkan oleh 20 tugas CLI.
+# Catatan: `cal` berada di paket util-linux-misc (bukan util-linux).
+RUN apk add --no-cache \
+    bash \
+    coreutils \
+    iproute2 \
+    iputils \
+    procps \
+    util-linux \
+    util-linux-misc \
+    shadow \
+    grep \
+    findutils \
+    file
+
+# User non-root untuk peserta.
+RUN adduser -D -u 1000 -s /bin/bash participant && \
+    mkdir -p /home/participant && \
+    chown -R 1000:1000 /home/participant
+
+USER participant
+WORKDIR /home/participant
+ENV HOME=/home/participant
+ENV TERM=xterm-256color
+ENV PS1='participant@cyber-sandbox:\w\$ '
+
+CMD ["/bin/bash", "--noprofile", "--norc", "-i"]

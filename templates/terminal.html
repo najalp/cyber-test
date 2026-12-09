@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Terminal Praktik · Cyber Recruitment{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/xterm.css') }}">
+{% endblock %}
+{% block content %}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Linux CLI Practical</span>
+    <h1>Terminal Praktik</h1>
+    <p class="muted">
+      Selesaikan {{ tasks|length }} tugas di bawah. Setiap perintah diperiksa berdasarkan
+      kondisi file, direktori, dan output — bukan hanya riwayat perintah.
+    </p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-outline" id="btn-check" type="button">Cek Tugas</button>
+    <button class="btn btn-outline" id="btn-reset" type="button">Reset Container</button>
+    <button class="btn btn-danger" id="btn-stop" type="button">Akhiri Sesi</button>
+  </div>
+</section>
+
+{% if sandbox_mode == 'disabled' %}
+<div class="flash flash-danger">
+  Docker tidak tersedia di server ini, sehingga terminal dinonaktifkan. Hubungi panitia
+  atau jalankan aplikasi dengan container Docker yang aktif.
+</div>
+{% elif sandbox_mode == 'local' %}
+<div class="flash flash-warning">
+  Mode sandbox lokal aktif (ALLOW_INSECURE_LOCAL_TERMINAL=1). Mode ini hanya untuk
+  pengembangan dan tidak aman untuk produksi.
+</div>
+{% endif %}
+
+<section class="terminal-layout">
+  <aside class="card task-panel">
+    <div class="card-head">
+      <h2>Daftar Tugas</h2>
+      <span class="badge badge-neutral" id="task-summary">0/{{ tasks|length }}</span>
+    </div>
+    <div class="task-list task-list-scroll" id="task-list">
+      {% for task in tasks %}
+        <button class="task-row task-row-button" type="button" data-task-id="{{ task['id'] }}">
+          <div class="task-number">{{ task['id'] }}</div>
+          <div class="task-body">
+            <div class="task-title">{{ task['name'] }}</div>
+            <div class="task-instruction muted small">{{ task['instruction'] }}</div>
+            <div class="task-command"><code>{{ task['expected_command'] }}</code></div>
+          </div>
+          <div class="task-meta">
+            <span class="badge badge-not_started" data-status="{{ task['id'] }}">Belum</span>
+            <span class="muted small" data-score="{{ task['id'] }}">0/{{ task['weight'] }}</span>
+          </div>
+        </button>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <div class="terminal-panel">
+    <div class="terminal-toolbar">
+      <span class="terminal-title">participant@cyber-workspace</span>
+      <span class="terminal-status" id="terminal-status">Menghubungkan…</span>
+    </div>
+    <div id="terminal" class="terminal-screen"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/xterm.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/xterm-addon-fit.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/socket.io.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/terminal.js') }}"></script>
+{% endblock %}

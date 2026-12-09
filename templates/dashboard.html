@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Peserta · Cyber Recruitment{% endblock %}
+{% block content %}
+{% set total_score = quiz_score + practical_score + manual_score %}
+{% set max_total = max_quiz + max_practical + max_manual %}
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Dashboard Peserta</span>
+    <h1>Halo, {{ current_user['name'] }}</h1>
+    <p class="muted">Pantau progres kuis dan praktik terminal Anda di sini.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('quiz') }}">
+      {% if attempt and attempt['status'] == 'completed' %}Lihat Hasil Kuis{% else %}Mulai Kuis{% endif %}
+    </a>
+    <a class="btn btn-outline" href="{{ url_for('terminal') }}">Buka Terminal</a>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span class="stat-label">Nilai Kuis</span>
+    <strong>{{ quiz_score }}<small>/{{ max_quiz }}</small></strong>
+    <span class="stat-note">
+      {% if attempt and attempt['status'] == 'completed' %}Selesai{% else %}Belum dikerjakan{% endif %}
+    </span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Nilai Praktik</span>
+    <strong>{{ practical_score }}<small>/{{ max_practical }}</small></strong>
+    <span class="stat-note">{{ passed_tasks }} dari {{ tasks|length }} tugas lulus</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Nilai Manual</span>
+    <strong>{{ manual_score }}<small>/{{ max_manual }}</small></strong>
+    <span class="stat-note">{% if manual %}Dinilai panitia{% else %}Belum dinilai{% endif %}</span>
+  </article>
+  <article class="stat-card stat-card-accent">
+    <span class="stat-label">Total Sementara</span>
+    <strong>{{ total_score }}<small>/{{ max_total }}</small></strong>
+    <span class="stat-note">{{ ((total_score / max_total) * 100)|round(1) }}% dari nilai maksimum</span>
+  </article>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Progres Tugas CLI</h2>
+    <span class="badge badge-neutral">{{ passed_tasks }}/{{ tasks|length }} lulus</span>
+  </div>
+  <div class="task-list">
+    {% for task in tasks %}
+      {% set status = statuses.get(task['id'], {}).get('status', 'not_started') %}
+      <div class="task-row">
+        <div class="task-number">{{ task['id'] }}</div>
+        <div class="task-body">
+          <div class="task-title">{{ task['name'] }}</div>
+          <div class="task-instruction muted small">{{ task['instruction'] }}</div>
+          <div class="task-command"><code>{{ task['expected_command'] }}</code></div>
+        </div>
+        <div class="task-meta">
+          <span class="badge badge-{{ status }}">
+            {% if status == 'passed' %}Lulus
+            {% elif status == 'failed' %}Gagal
+            {% elif status == 'attempted' %}Dijalankan
+            {% elif status == 'manual' %}Manual
+            {% else %}Belum{% endif %}
+          </span>
+          <span class="muted small">{{ statuses.get(task['id'], {}).get('score', 0) }}/{{ task['weight'] }}</span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Daftar Peserta · Cyber Recruitment{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="card auth-card auth-card-wide">
+    <h1>Daftar Peserta</h1>
+    <p class="muted">Buat akun untuk mengikuti kuis dan praktik terminal.</p>
+    <form method="post" action="{{ url_for('register') }}" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-row">
+        <label>
+          Nama lengkap
+          <input type="text" name="name" required minlength="2" maxlength="100" value="{{ form.get('name', '') }}">
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required maxlength="254" value="{{ form.get('email', '') }}">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Nomor telepon <span class="muted">(opsional)</span>
+          <input type="text" name="phone" maxlength="20" value="{{ form.get('phone', '') }}">
+        </label>
+        <label>
+          Username GitHub <span class="muted">(opsional)</span>
+          <input type="text" name="github" maxlength="39" value="{{ form.get('github', '') }}">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Password
+          <input type="password" name="password" required minlength="8" maxlength="200" autocomplete="new-password">
+        </label>
+        <label>
+          Konfirmasi password
+          <input type="password" name="confirm_password" required minlength="8" maxlength="200" autocomplete="new-password">
+        </label>
+      </div>
+      <button class="btn btn-primary" type="submit">Buat akun</button>
+    </form>
+    <p class="muted small">Sudah punya akun? <a href="{{ url_for('login') }}">Masuk</a></p>
+  </div>
+</section>
+{% endblock %}

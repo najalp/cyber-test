@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Kuis · Cyber Recruitment{% endblock %}
+{% block content %}
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Question Bank</span>
+    <h1>Kuis Linux & Cyber Security</h1>
+    <p class="muted">{{ questions|length }} soal · nilai maksimum {{ max_quiz }} · jawaban dinilai di server.</p>
+  </div>
+  <div class="quiz-progress">
+    <span id="quiz-progress-text">0/{{ questions|length }} terjawab</span>
+    <div class="progress"><div id="quiz-progress-bar" class="progress-bar"></div></div>
+  </div>
+</section>
+
+<form id="quiz-form" method="post" action="{{ url_for('quiz_submit') }}" class="quiz-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for question in questions %}
+    <article class="card question-card" data-question="{{ question['id'] }}">
+      <div class="question-head">
+        <span class="badge badge-neutral">{{ question['category'] }}</span>
+        <span class="muted small">Soal {{ loop.index }} · {{ question.get('weight', 5) }} poin</span>
+      </div>
+      <h3>{{ question['question'] }}</h3>
+      <div class="options">
+        {% for option in question['options'] %}
+          <label class="option">
+            <input type="radio" name="q_{{ question['id'] }}" value="{{ loop.index0 }}">
+            <span class="option-letter">{{ 'ABCD'[loop.index0] }}</span>
+            <span class="option-text">{{ option }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
+
+  <div class="quiz-submit-bar">
+    <div>
+      <strong id="quiz-submit-count">0/{{ questions|length }}</strong>
+      <span class="muted">soal terjawab</span>
+    </div>
+    <button class="btn btn-primary" type="submit" id="quiz-submit">Kirim Jawaban</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

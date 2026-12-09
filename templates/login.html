@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Login · Cyber Recruitment{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="card auth-card">
+    <h1>Masuk</h1>
+    <p class="muted">Gunakan akun peserta atau akun panitia yang telah dibuat.</p>
+    <form method="post" action="{{ url_for('login') }}" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>
+        Email
+        <input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="nama@email.com">
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" autocomplete="current-password" required maxlength="200" placeholder="••••••••">
+      </label>
+      <button class="btn btn-primary" type="submit">Masuk</button>
+    </form>
+    <p class="muted small">Belum punya akun? <a href="{{ url_for('register') }}">Daftar peserta</a></p>
+  </div>
+</section>
+{% endblock %}

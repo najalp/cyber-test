@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin · Cyber Recruitment{% endblock %}
+{% block content %}
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Panitia</span>
+    <h1>Dashboard Admin</h1>
+    <p class="muted">Pantau hasil seleksi dan kelola penilaian peserta.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin_export_csv') }}">Ekspor CSV</a>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span class="stat-label">Total Peserta</span>
+    <strong>{{ stats['total_candidates'] }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Kuis Selesai</span>
+    <strong>{{ stats['quiz_completed'] }}</strong>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Total Tugas Lulus</span>
+    <strong>{{ stats['total_passed_tasks'] }}</strong>
+  </article>
+  <article class="stat-card stat-card-accent">
+    <span class="stat-label">Rata-rata Nilai</span>
+    <strong>{{ stats['average_percent'] }}<small>%</small></strong>
+  </article>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Daftar Peserta</h2>
+    <span class="muted small">Nilai maksimum: kuis {{ max_quiz }}, praktik {{ max_practical }}, manual {{ max_manual }}</span>
+  </div>
+  {% if candidates %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nama</th>
+          <th>Email</th>
+          <th>Kuis</th>
+          <th>Praktik</th>
+          <th>Tugas</th>
+          <th>Manual</th>
+          <th>Total</th>
+          <th>%</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in candidates %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>
+            <strong>{{ row['name'] }}</strong>
+            {% if row['github'] %}<div class="muted small">github.com/{{ row['github'] }}</div>{% endif %}
+          </td>
+          <td>{{ row['email'] }}</td>
+          <td>{{ row['quiz_score'] }}{% if not row['quiz_completed'] %}<span class="muted small"> *</span>{% endif %}</td>
+          <td>{{ row['term_score'] }}</td>
+          <td>{{ row['passed_tasks'] }}/{{ total_tasks }}</td>
+          <td>{{ row['manual_grade'] }}</td>
+          <td><strong>{{ row['total_score'] }}</strong></td>
+          <td>{{ row['percent'] }}%</td>
+          <td><a class="btn btn-ghost btn-sm" href="{{ url_for('admin_candidate', candidate_id=row['id']) }}">Detail</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Belum ada peserta terdaftar.</p>
+  {% endif %}
+</section>
+{% endblock %}

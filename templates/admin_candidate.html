@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Detail Peserta · Cyber Recruitment{% endblock %}
+{% block content %}
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Detail Peserta</span>
+    <h1>{{ candidate['name'] }}</h1>
+    <p class="muted">{{ candidate['email'] }}{% if candidate['github'] %} · github.com/{{ candidate['github'] }}{% endif %}</p>
+  </div>
+  <a class="btn btn-outline" href="{{ url_for('admin_dashboard') }}">Kembali</a>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span class="stat-label">Nilai Kuis</span>
+    <strong>{{ attempt['score'] if attempt else 0 }}<small>/{{ max_quiz }}</small></strong>
+    <span class="stat-note">{% if attempt and attempt['status'] == 'completed' %}Selesai{% else %}Belum selesai{% endif %}</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Nilai Praktik</span>
+    <strong>{{ statuses.values()|sum(attribute='score') }}<small>/{{ max_practical }}</small></strong>
+    <span class="stat-note">{{ statuses.values()|selectattr('status', 'equalto', 'passed')|list|length }} tugas lulus</span>
+  </article>
+  <article class="stat-card">
+    <span class="stat-label">Nilai Manual</span>
+    <strong>{{ manual['grade'] if manual else 0 }}<small>/100</small></strong>
+    <span class="stat-note">{% if manual %}oleh {{ manual['graded_by'] }}{% else %}Belum dinilai{% endif %}</span>
+  </article>
+</section>
+
+<div class="two-column">
+  <section class="card">
+    <div class="card-head"><h2>Penilaian Manual</h2></div>
+    <form method="post" action="{{ url_for('admin_grade', candidate_id=candidate['id']) }}" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>
+        Nilai (0-100)
+        <input type="number" name="grade" min="0" max="100" required value="{{ manual['grade'] if manual else 0 }}">
+      </label>
+      <label>
+        Catatan
+        <textarea name="notes" rows="3" maxlength="1000">{{ manual['notes'] if manual else '' }}</textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Simpan Nilai</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Kontrol Terminal</h2></div>
+    <p class="muted">Hentikan container peserta bila sesi terminal bermasalah atau perlu direset.</p>
+    <form method="post" action="{{ url_for('admin_reset_terminal', candidate_id=candidate['id']) }}" onsubmit="return confirm('Reset sesi terminal peserta ini?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-danger" type="submit">Reset Terminal Peserta</button>
+    </form>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head"><h2>Status Tugas Praktik</h2></div>
+  <div class="task-list">
+    {% for task in tasks %}
+      {% set status = statuses.get(task['id'], {}).get('status', 'not_started') %}
+      <div class="task-row">
+        <div class="task-number">{{ task['id'] }}</div>
+        <div class="task-body">
+          <div class="task-title">{{ task['name'] }}</div>
+          <div class="task-command"><code>{{ task['expected_command'] }}</code></div>
+        </div>
+        <div class="task-meta">
+          <span class="badge badge-{{ status }}">
+            {% if status == 'passed' %}Lulus
+            {% elif status == 'failed' %}Gagal
+            {% elif status == 'attempted' %}Dijalankan
+            {% elif status == 'manual' %}Manual
+            {% else %}Belum{% endif %}
+          </span>
+          <span class="muted small">{{ statuses.get(task['id'], {}).get('score', 0) }}/{{ task['weight'] }}</span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if attempt and attempt['status'] == 'completed' %}
+<section class="card">
+  <div class="card-head"><h2>Review Jawaban Kuis</h2></div>
+  <div class="review-list">
+    {% for item in review %}
+      {% set q = item['question'] %}
+      <div class="review-card review-card-compact {% if item['is_correct'] %}review-correct{% else %}review-wrong{% endif %}">
+        <div class="question-head">
+          <span class="muted small">{{ q['category'] }}</span>
+          <span class="badge {% if item['is_correct'] %}badge-passed{% else %}badge-failed{% endif %}">
+            {% if item['is_correct'] %}Benar{% else %}Salah{% endif %}
+          </span>
+        </div>
+        <p><strong>{{ loop.index }}.</strong> {{ q['question'] }}</p>
+        <p class="muted small">
+          Kunci: {{ 'ABCD'[q['answer_index']] }} · Jawaban peserta:
+          {% if item['selected'] is not none and item['selected'] >= 0 %}{{ 'ABCD'[item['selected']] }}{% else %}tidak dijawab{% endif %}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="card">
+  <div class="card-head"><h2>Riwayat Perintah (50 terakhir)</h2></div>
+  {% if logs %}
+  <div class="table-wrap">
+    <table class="table table-compact">
+      <thead><tr><th>Waktu</th><th>Perintah</th><th>Output</th></tr></thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td class="nowrap">{{ log['executed_at'] }}</td>
+          <td><code>{{ log['command'] }}</code></td>
+          <td><pre class="log-output">{{ (log['output'] or '')[:300] }}</pre></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Belum ada perintah yang dijalankan.</p>
+  {% endif %}
+</section>
+{% endblock %}

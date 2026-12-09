@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Hasil Kuis · Cyber Recruitment{% endblock %}
+{% block content %}
+<section class="section-head">
+  <div>
+    <span class="eyebrow">Hasil Kuis</span>
+    <h1>Nilai Anda: {{ attempt['score'] }}/{{ max_quiz }}</h1>
+    <p class="muted">Kuis telah selesai pada {{ attempt['completed_at'] }}.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Kembali ke Dashboard</a>
+</section>
+
+<section class="review-list">
+  {% for item in review %}
+    {% set q = item['question'] %}
+    <article class="card review-card {% if item['is_correct'] %}review-correct{% else %}review-wrong{% endif %}">
+      <div class="question-head">
+        <span class="badge badge-neutral">{{ q['category'] }}</span>
+        <span class="badge {% if item['is_correct'] %}badge-passed{% else %}badge-failed{% endif %}">
+          {% if item['is_correct'] %}Benar{% else %}Salah{% endif %}
+        </span>
+      </div>
+      <h3>{{ loop.index }}. {{ q['question'] }}</h3>
+      <div class="review-options">
+        {% for option in q['options'] %}
+          {% set index = loop.index0 %}
+          <div class="review-option
+            {% if index == q['answer_index'] %}review-option-correct{% endif %}
+            {% if index == item['selected'] and index != q['answer_index'] %}review-option-wrong{% endif %}">
+            <span class="option-letter">{{ 'ABCD'[index] }}</span>
+            <span>{{ option }}</span>
+            {% if index == q['answer_index'] %}<span class="review-tag">Kunci</span>{% endif %}
+            {% if index == item['selected'] %}<span class="review-tag">Jawaban Anda</span>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      <p class="explanation"><strong>Penjelasan:</strong> {{ q['explanation'] }}</p>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

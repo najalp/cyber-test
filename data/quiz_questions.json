@@ -1,0 +1,197 @@
+[
+  {
+    "id": 1,
+    "category": "Linux Fundamentals",
+    "question": "Perintah Linux apa yang digunakan untuk menampilkan lokasi direktori kerja (working directory) saat ini?",
+    "options": ["dir", "pwd", "cd", "whereami"],
+    "answer_index": 1,
+    "explanation": "'pwd' singkatan dari Print Working Directory yang berfungsi menampilkan path absolut direktori aktif.",
+    "weight": 5
+  },
+  {
+    "id": 2,
+    "category": "Linux Fundamentals",
+    "question": "Opsi manakah pada perintah 'ls' yang digunakan untuk menampilkan seluruh file termasuk file tersembunyi (hidden files)?",
+    "options": ["-h", "-l", "-a", "-r"],
+    "answer_index": 2,
+    "explanation": "Opsi '-a' (all) menampilkan semua entri file termasuk yang diawali tanda titik (hidden file).",
+    "weight": 5
+  },
+  {
+    "id": 3,
+    "category": "Linux Fundamentals",
+    "question": "Perintah manakah yang digunakan untuk mengubah hak akses (permission) suatu file di Linux?",
+    "options": ["chown", "chmod", "chgrp", "umask"],
+    "answer_index": 1,
+    "explanation": "'chmod' (change mode) digunakan untuk mengubah permission file/direktori.",
+    "weight": 5
+  },
+  {
+    "id": 4,
+    "category": "Linux Fundamentals",
+    "question": "Simbol penataan/pengalihan (redirection) yang digunakan untuk menambahkan (append) output ke akhir file tanpa menghapus isinya adalah:",
+    "options": [">", ">>", "<", "|"],
+    "answer_index": 1,
+    "explanation": "Operator '>>' menambahkan output ke bagian akhir file (append), sedangkan '>' akan menimpa (overwrite).",
+    "weight": 5
+  },
+  {
+    "id": 5,
+    "category": "Linux Fundamentals",
+    "question": "File konfigurasikan sistem apa yang menyimpan informasi daftar akun pengguna (user accounts) di Linux?",
+    "options": ["/etc/shadow", "/etc/passwd", "/etc/group", "/etc/sudoers"],
+    "answer_index": 1,
+    "explanation": "/etc/passwd menyimpan data dasar user seperti username, UID, GID, home dir, dan default shell.",
+    "weight": 5
+  },
+  {
+    "id": 6,
+    "category": "Linux Fundamentals",
+    "question": "Perintah yang digunakan untuk mencari teks atau pola tertentu di dalam baris file adalah:",
+    "options": ["find", "grep", "locate", "sed"],
+    "answer_index": 1,
+    "explanation": "'grep' (Global Regular Expression Print) digunakan untuk memfilter dan mencari string/pola dalam teks.",
+    "weight": 5
+  },
+  {
+    "id": 7,
+    "category": "Linux Fundamentals",
+    "question": "Sinyal default apa yang dikirimkan oleh perintah 'kill <PID>' ke sebuah proses?",
+    "options": ["SIGKILL (9)", "SIGTERM (15)", "SIGINT (2)", "SIGHUP (1)"],
+    "answer_index": 1,
+    "explanation": "Perintah kill tanpa opsi sinyal secara default mengirimkan sinyal SIGTERM (15) untuk menghentikan proses secara halus.",
+    "weight": 5
+  },
+  {
+    "id": 8,
+    "category": "Linux Fundamentals",
+    "question": "Direktori manakah di Linux tempat file log sistem secara umum disimpan?",
+    "options": ["/etc/log", "/var/log", "/tmp/log", "/usr/log"],
+    "answer_index": 1,
+    "explanation": "/var/log adalah direktori standar tempat penyimpanan file log sistem dan aplikasi.",
+    "weight": 5
+  },
+  {
+    "id": 9,
+    "category": "Linux Fundamentals",
+    "question": "Apa arti dari permission angka '755' pada sebuah file Linux?",
+    "options": [
+      "Owner: rwx, Group: r-x, Others: r-x",
+      "Owner: rwx, Group: rwx, Others: r--",
+      "Owner: rw-, Group: r--, Others: r--",
+      "Owner: rwx, Group: ---, Others: ---"
+    ],
+    "answer_index": 0,
+    "explanation": "7 = rwx (4+2+1), 5 = r-x (4+0+1), 5 = r-x (4+0+1).",
+    "weight": 5
+  },
+  {
+    "id": 10,
+    "category": "Cyber Security Fundamentals",
+    "question": "Tiga pilar utama dalam keamanan informasi (CIA Triad) terdiri dari:",
+    "options": [
+      "Control, Integrity, Authorization",
+      "Confidentiality, Integrity, Availability",
+      "Confidentiality, Identity, Authentication",
+      "Cybersecurity, Inspection, Audit"
+    ],
+    "answer_index": 1,
+    "explanation": "CIA Triad adalah kerangka utama keamanan informasi: Confidentiality (Kerahasiaan), Integrity (Integritas), dan Availability (Ketersediaan).",
+    "weight": 5
+  },
+  {
+    "id": 11,
+    "category": "Cyber Security Fundamentals",
+    "question": "Serangan cyber yang mengeploitasi kerentanan yang belum diketahui oleh pembuat perangkat lunak dinamakan:",
+    "options": ["Brute Force Attack", "Man-in-the-Middle", "Zero-Day Attack", "Phishing Attack"],
+    "answer_index": 2,
+    "explanation": "Zero-Day attack adalah celah keamanan yang belum memiliki patch/perbaikan dari pengembang.",
+    "weight": 5
+  },
+  {
+    "id": 12,
+    "category": "Cyber Security Fundamentals",
+    "question": "Kerentanan web OWASP Top 10 di mana penyerang memasukkan skrip berbahaya (misal JavaScript) yang akan dieksekusi oleh browser pengguna lain adalah:",
+    "options": ["SQL Injection", "Cross-Site Scripting (XSS)", "Cross-Site Request Forgery (CSRF)", "Command Injection"],
+    "answer_index": 1,
+    "explanation": "XSS (Cross-Site Scripting) terjadi ketika aplikasi menyisipkan input pengguna yang tidak disanitasi ke dalam halaman web.",
+    "weight": 5
+  },
+  {
+    "id": 13,
+    "category": "Cyber Security Fundamentals",
+    "question": "Protokol apa yang digunakan secara aman untuk meremote shell server Linux melalui port default 22?",
+    "options": ["Telnet", "FTP", "SSH", "HTTP"],
+    "answer_index": 2,
+    "explanation": "SSH (Secure Shell) mengenskripsi seluruh lalu lintas komunikasi remote manajemen.",
+    "weight": 5
+  },
+  {
+    "id": 14,
+    "category": "Cyber Security Fundamentals",
+    "question": "Fungsi utama dari penggunaan Hashing (seperti SHA-256) dalam kriptografi adalah:",
+    "options": [
+      "Mengenskripsi data agar dapat didekripsi kembali",
+      "Memastikan integritas data secara satu arah (one-way)",
+      "Mengompresi ukuran file tanpa kehilangan data",
+      "Membuat kunci publik dan kunci privat"
+    ],
+    "answer_index": 1,
+    "explanation": "Hash adalah fungsi satu arah untuk memverifikasi integritas data.",
+    "weight": 5
+  },
+  {
+    "id": 15,
+    "category": "Cyber Security Fundamentals",
+    "question": "Serangan Denial of Service yang menggunakan banyak komputer zombie (botnet) untuk membanjiri target disebut:",
+    "options": ["DDoS (Distributed Denial of Service)", "MitM Attack", "Phishing", "Spoofing"],
+    "answer_index": 0,
+    "explanation": "DDoS memanfaatkan banyak sumber (botnet) secara terdistribusi untuk melumpuhkan target.",
+    "weight": 5
+  },
+  {
+    "id": 16,
+    "category": "Cyber Security Fundamentals",
+    "question": "Teknik rekayasa sosial (Social Engineering) melalui email palsu yang menyerupai institusi resmi untuk mencuri kredensial disebut:",
+    "options": ["Phishing", "Sniffing", "Spoofing", "Eavesdropping"],
+    "answer_index": 0,
+    "explanation": "Phishing memancing korban memberikan informasi sensitif dengan menyamar sebagai pihak terpercaya.",
+    "weight": 5
+  },
+  {
+    "id": 17,
+    "category": "Cyber Security Fundamentals",
+    "question": "Tipe enkripsi yang menggunakan dua kunci berbeda (kunci publik dan kunci privat) disebut:",
+    "options": ["Enkripsi Simetris", "Enkripsi Asimetris", "Hashing", "Encoding"],
+    "answer_index": 1,
+    "explanation": "Enkripsi Asimetris (Public-Key Cryptography) menggunakan sepasang kunci: Publik untuk enkripsi dan Privat untuk dekripsi.",
+    "weight": 5
+  },
+  {
+    "id": 18,
+    "category": "Cyber Security Fundamentals",
+    "question": "Manakah alat (tool) port scanner dan network exploration yang populer digunakan oleh auditor keamanan?",
+    "options": ["Wireshark", "Nmap", "Metasploit", "Burp Suite"],
+    "answer_index": 1,
+    "explanation": "Nmap (Network Mapper) adalah tool standar untuk scanning jaringan, deteksi port terbuka, dan OS finger-printing.",
+    "weight": 5
+  },
+  {
+    "id": 19,
+    "category": "Cyber Security Fundamentals",
+    "question": "Serangan di mana penyerang menyisipkan karakter khusus atau perintah SQL ke dalam input form aplikasi web dinamakan:",
+    "options": ["Command Injection", "SQL Injection", "Path Traversal", "LDAP Injection"],
+    "answer_index": 1,
+    "explanation": "SQL Injection (SQLi) mengeksploitasi kueri basis data yang tidak menggunakan parameterized statement.",
+    "weight": 5
+  },
+  {
+    "id": 20,
+    "category": "Cyber Security Fundamentals",
+    "question": "Prinsip keamanan yang menyatakan bahwa setiap pengguna atau proses hanya boleh diberikan hak akses seminimal mungkin yang diperlukan untuk tugasnya adalah:",
+    "options": ["Defense in Depth", "Principle of Least Privilege", "Separation of Duties", "Fail-Safe Defaults"],
+    "answer_index": 1,
+    "explanation": "Principle of Least Privilege (PoLP) membatasi akses sesuai kebutuhan minimal fungsi pekerjaan.",
+    "weight": 5
+  }
+]

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · Cyber Recruitment{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="card auth-card error-card">
+    <span class="error-code">{{ code }}</span>
+    <h1>{{ message }}</h1>
+    <p class="muted">Silakan kembali ke halaman utama atau login ulang.</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Kembali</a>
+  </div>
+</section>
+{% endblock %}

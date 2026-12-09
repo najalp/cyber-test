@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Cyber Security Recruitment Workspace{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Seleksi Anggota Komunitas Cyber Security</span>
+    <h1>Uji pengetahuan Linux dan keamanan siber dalam satu workspace.</h1>
+    <p>
+      Kerjakan kuis pilihan ganda, selesaikan 20 tugas praktik Linux melalui
+      terminal browser yang terisolasi, dan pantau hasil seleksi secara otomatis.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('register') }}">Daftar sebagai peserta</a>
+      <a class="btn btn-outline" href="{{ url_for('login') }}">Masuk ke akun</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="terminal-card">
+      <div class="terminal-card-bar"><span></span><span></span><span></span></div>
+      <pre>participant@cyber-workspace:~$ pwd
+/home/participant
+participant@cyber-workspace:~$ mkdir latihan-cyber
+participant@cyber-workspace:~$ cd latihan-cyber
+participant@cyber-workspace:~/latihan-cyber$ echo 'Belajar Linux' &gt; catatan.txt
+participant@cyber-workspace:~/latihan-cyber$ cat catatan.txt
+Belajar Linux</pre>
+    </div>
+  </div>
+</section>
+
+<section class="feature-grid">
+  <article class="card">
+    <h3>Kuis Pilihan Ganda</h3>
+    <p>20 soal Linux Fundamentals dan Cyber Security Fundamentals dengan penilaian di sisi server.</p>
+  </article>
+  <article class="card">
+    <h3>20 Tugas CLI</h3>
+    <p>Praktik langsung perintah dasar Linux dengan pemeriksaan kondisi file, direktori, dan output.</p>
+  </article>
+  <article class="card">
+    <h3>Terminal Terisolasi</h3>
+    <p>Setiap peserta mendapat container Docker dengan batas CPU, RAM, proses, dan tanpa akses jaringan.</p>
+  </article>
+  <article class="card">
+    <h3>Dashboard Panitia</h3>
+    <p>Pantau nilai kuis, nilai praktik, status tugas, beri nilai manual, dan ekspor hasil ke CSV.</p>
+  </article>
+</section>
+{% endblock %}
